@@ -4,7 +4,6 @@ import {
   IconBell,
   IconUser,
   IconCircleFilled,
-  IconWallet,
 } from "@tabler/icons-react";
 import styles from "./top-navigation-bar.module.css";
 
@@ -15,30 +14,29 @@ export function TopNavigationBar() {
     <header className={styles.topNav}>
       <NavLink to="/" className={styles.logo}>
         <div className={styles.logoIcon}>
-          <IconBolt size={18} stroke={2.5} />
+          <IconBolt size={16} stroke={2.5} />
         </div>
-        <span className={styles.logoText}>NEXAOTP</span>
+        <span className={styles.logoText}>SEED BHAI</span>
       </NavLink>
 
       <div className={styles.center}>
         <span className={styles.sessionBadge}>
           <IconCircleFilled size={8} className={styles.sessionDot} />
-          Session: {SESSION_ID}
+          {SESSION_ID}
+        </span>
+        <span className={styles.systemStatus}>
+          <IconCircleFilled size={8} className={styles.onlineDot} />
+          API Online
         </span>
       </div>
 
       <div className={styles.right}>
-        <div className={styles.balance}>
-          <IconWallet size={14} />
-          <span className={styles.balanceLabel}>Balance:</span>
-          <span className={styles.balanceValue}>$3.20</span>
-          <IconCircleFilled size={8} className={styles.onlineDot} />
-        </div>
-        <button className={styles.iconBtn} aria-label="Notifications">
-          <IconBell size={18} />
-        </button>
-        <NavLink to="/admin" className={styles.userBtn} aria-label="User menu">
-          <IconUser size={16} />
+        <NavLink to="/notifications" className={styles.iconBtn} aria-label="Notifications">
+          <IconBell size={16} />
+          <span className={styles.notifDot} />
+        </NavLink>
+        <NavLink to="/profile" className={styles.userBtn} aria-label="Profile">
+          <IconUser size={15} />
         </NavLink>
       </div>
     </header>

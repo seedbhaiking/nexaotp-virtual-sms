@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useParams } from "react-router";
 import { WizardStepIndicator } from "../blocks/get-number-wizard/wizard-step-indicator";
 import { ServiceSelectionStep } from "../blocks/get-number-wizard/service-selection-step";
 import { CountrySelectionStep } from "../blocks/get-number-wizard/country-selection-step";
@@ -10,6 +11,7 @@ import styles from "./get-number-wizard.module.css";
 type WizardStep = 1 | 2 | 3 | 4;
 
 export default function GetNumberWizardPage() {
+  const { engine = '1' } = useParams();
   const [step, setStep] = useState<WizardStep>(1);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
@@ -32,8 +34,8 @@ export default function GetNumberWizardPage() {
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>Get Number</h1>
-        <p className={styles.pageSubtitle}>Follow the steps to obtain your virtual number</p>
+        <h1 className={styles.pageTitle}>Get Number {engine}</h1>
+        <p className={styles.pageSubtitle}>Engine {engine} — Follow the steps to obtain your virtual number</p>
       </div>
 
       <div className={styles.wizardCard}>

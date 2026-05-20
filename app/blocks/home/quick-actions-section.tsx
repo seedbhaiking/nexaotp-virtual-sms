@@ -9,14 +9,14 @@ import styles from "./quick-actions-section.module.css";
 
 const ACTIONS = [
   {
-    to: "/get-number",
+    to: "/get-number/1",
     label: "Get Number",
     description: "Obtain a new virtual number",
     icon: IconPhone,
     variant: "primary" as const,
   },
   {
-    to: "/console",
+    to: "/console/1",
     label: "OTP Console",
     description: "View incoming OTP messages",
     icon: IconMessages,
@@ -30,9 +30,9 @@ const ACTIONS = [
     variant: "accent" as const,
   },
   {
-    to: "/",
-    label: "Refresh Status",
-    description: "Reload session data",
+    to: "/summary",
+    label: "Summary",
+    description: "View performance overview",
     icon: IconRefresh,
     variant: "default" as const,
   },

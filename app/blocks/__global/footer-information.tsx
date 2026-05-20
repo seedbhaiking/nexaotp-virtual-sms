@@ -1,11 +1,12 @@
-import { IconCircleFilled, IconBrandGithub, IconLifebuoy } from "@tabler/icons-react";
+import { IconCircleFilled, IconHeadset, IconKey } from "@tabler/icons-react";
+import { Link } from "react-router";
 import styles from "./footer-information.module.css";
 
 export function FooterInformation() {
   return (
     <footer className={styles.footer}>
       <span className={styles.copyright}>
-        &copy; {new Date().getFullYear()} NexaOTP — Virtual SMS Platform
+        &copy; {new Date().getFullYear()} Seed Bhai — Virtual SMS Platform
       </span>
 
       <div className={styles.status}>
@@ -14,14 +15,14 @@ export function FooterInformation() {
       </div>
 
       <div className={styles.links}>
-        <a href="#" className={styles.link}>
-          <IconLifebuoy size={14} />
+        <Link to="/support" className={styles.link}>
+          <IconHeadset size={13} />
           Support
-        </a>
-        <a href="#" className={styles.link}>
-          <IconBrandGithub size={14} />
-          Documentation
-        </a>
+        </Link>
+        <Link to="/api-access" className={styles.link}>
+          <IconKey size={13} />
+          API Docs
+        </Link>
       </div>
     </footer>
   );

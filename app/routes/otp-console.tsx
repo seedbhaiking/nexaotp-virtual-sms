@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router";
 import { ConsoleHeader } from "../blocks/otp-console/console-header";
 import { EmptyState } from "../blocks/otp-console/empty-state";
 import { AnalyticsCharts } from "../blocks/otp-console/analytics-charts";
@@ -11,6 +12,7 @@ import styles from "./otp-console.module.css";
 const POLL_INTERVAL_MS = 10_000;
 
 export default function OtpConsolePage() {
+  const { engine = '1' } = useParams();
   const [messages, setMessages] = useState<OtpMessage[]>(OTP_MESSAGES);
   const [query, setQuery] = useState("");
   const [dateFilter, setDateFilter] = useState("today");
@@ -39,8 +41,8 @@ export default function OtpConsolePage() {
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>OTP Console</h1>
-        <p className={styles.pageSubtitle}>Real-time incoming OTP messages</p>
+        <h1 className={styles.pageTitle}>Console {engine}</h1>
+        <p className={styles.pageSubtitle}>Engine {engine} — Real-time incoming OTP messages</p>
       </div>
 
       <ConsoleHeader

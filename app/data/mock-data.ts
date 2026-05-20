@@ -1,4 +1,4 @@
-// Mock data for NexaOTP platform
+// Mock data for Seed Bhai Virtual SMS Platform
 
 export interface Service {
   id: string;
@@ -52,6 +52,32 @@ export interface ActiveNumber {
   expiresAt: Date;
 }
 
+export interface TopUser {
+  rank: number;
+  username: string;
+  avatar: string;
+  totalOtps: number;
+  successRate: number;
+  engine: string;
+}
+
+export interface DailyMission {
+  id: string;
+  title: string;
+  description: string;
+  target: number;
+  current: number;
+  reward: string;
+  completed: boolean;
+}
+
+export interface SummaryStats {
+  date: string;
+  otps: number;
+  success: number;
+  failed: number;
+}
+
 export const SERVICES: Service[] = [
   { id: 's1', name: 'Instagram', icon: '📸', status: 'enabled', totalOtps: 14823 },
   { id: 's2', name: 'Telegram', icon: '✈️', status: 'enabled', totalOtps: 22140 },
@@ -61,6 +87,8 @@ export const SERVICES: Service[] = [
   { id: 's6', name: 'Google', icon: '🔍', status: 'enabled', totalOtps: 18923 },
   { id: 's7', name: 'TikTok', icon: '🎵', status: 'disabled', totalOtps: 3211 },
   { id: 's8', name: 'Discord', icon: '🎮', status: 'enabled', totalOtps: 7654 },
+  { id: 's9', name: 'LinkedIn', icon: '💼', status: 'enabled', totalOtps: 4320 },
+  { id: 's10', name: 'Snapchat', icon: '👻', status: 'enabled', totalOtps: 2810 },
 ];
 
 export const COUNTRIES: Country[] = [
@@ -167,6 +195,37 @@ export const MOCK_ACTIVE_NUMBER: ActiveNumber = {
   expiresAt: new Date(Date.now() + 1000 * 60 * 22),
 };
 
-export const WATERMARK_MESSAGE = '🔔 Welcome to NexaOTP! Your trusted source for virtual SMS verification. Numbers expire after 30 minutes. Contact support for assistance.';
+export const WATERMARK_MESSAGE = '🚀 Welcome to Seed Bhai! Your trusted source for virtual SMS verification. Numbers expire after 30 minutes. Contact support for assistance.';
 
 export const ADMIN_PASSWORD = 'admin123';
+
+export const TOP_USERS: TopUser[] = [
+  { rank: 1, username: 'alpha_user', avatar: 'AU', totalOtps: 4821, successRate: 94.2, engine: 'Engine 1' },
+  { rank: 2, username: 'sms_king', avatar: 'SK', totalOtps: 3990, successRate: 91.8, engine: 'Engine 2' },
+  { rank: 3, username: 'rapid_verify', avatar: 'RV', totalOtps: 3455, successRate: 88.5, engine: 'Engine 1' },
+  { rank: 4, username: 'otpmaster', avatar: 'OM', totalOtps: 3120, successRate: 87.1, engine: 'Engine 3' },
+  { rank: 5, username: 'verifybot99', avatar: 'VB', totalOtps: 2874, successRate: 85.6, engine: 'Engine 2' },
+  { rank: 6, username: 'numhunter', avatar: 'NH', totalOtps: 2540, successRate: 82.3, engine: 'Engine 1' },
+  { rank: 7, username: 'sms_rush', avatar: 'SR', totalOtps: 2210, successRate: 79.9, engine: 'Engine 3' },
+  { rank: 8, username: 'codebreaker', avatar: 'CB', totalOtps: 1990, successRate: 76.4, engine: 'Engine 2' },
+  { rank: 9, username: 'quickotp', avatar: 'QO', totalOtps: 1750, successRate: 74.1, engine: 'Engine 1' },
+  { rank: 10, username: 'verify_ace', avatar: 'VA', totalOtps: 1420, successRate: 71.5, engine: 'Engine 3' },
+];
+
+export const DAILY_MISSIONS: DailyMission[] = [
+  { id: 'dm1', title: 'First OTP', description: 'Receive your first OTP of the day', target: 1, current: 1, reward: '2x Speed', completed: true },
+  { id: 'dm2', title: 'Speed Runner', description: 'Receive 5 OTPs within 10 minutes', target: 5, current: 3, reward: 'Priority Queue', completed: false },
+  { id: 'dm3', title: 'Multi-Service', description: 'Use 3 different services today', target: 3, current: 2, reward: 'Extra Slots', completed: false },
+  { id: 'dm4', title: 'Engine Explorer', description: 'Try all 3 engines at least once', target: 3, current: 1, reward: 'Bonus Access', completed: false },
+  { id: 'dm5', title: 'Consistency King', description: 'Achieve 80%+ success rate today', target: 80, current: 85, reward: 'Top User Badge', completed: true },
+];
+
+export const SUMMARY_STATS: SummaryStats[] = [
+  { date: '2026-05-14', otps: 12, success: 10, failed: 2 },
+  { date: '2026-05-15', otps: 18, success: 15, failed: 3 },
+  { date: '2026-05-16', otps: 8, success: 7, failed: 1 },
+  { date: '2026-05-17', otps: 24, success: 21, failed: 3 },
+  { date: '2026-05-18', otps: 31, success: 27, failed: 4 },
+  { date: '2026-05-19', otps: 19, success: 17, failed: 2 },
+  { date: '2026-05-20', otps: 9, success: 9, failed: 0 },
+];

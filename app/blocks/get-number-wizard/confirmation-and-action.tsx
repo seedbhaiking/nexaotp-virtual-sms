@@ -20,7 +20,7 @@ export function ConfirmationAndAction({ service, country, range, onConfirm }: Co
 
   const handleGetNumber = () => {
     onConfirm();
-    navigate("/");
+    navigate("/console/1");
   };
 
   return (

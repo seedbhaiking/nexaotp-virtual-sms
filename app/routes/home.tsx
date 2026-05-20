@@ -10,7 +10,7 @@ export default function HomePage() {
     <div className={styles.page}>
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Dashboard</h1>
-        <p className={styles.pageSubtitle}>Manage your virtual numbers and OTP activity</p>
+        <p className={styles.pageSubtitle}>Seed Bhai — Manage your virtual numbers and OTP activity</p>
       </div>
 
       <WatermarkMessageBlock message={WATERMARK_MESSAGE} />
