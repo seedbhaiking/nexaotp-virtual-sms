@@ -1,7 +1,7 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import colorSchemeApi from "@dazl/color-scheme/client?url";
-import { ErrorBoundary as ErrorBoundaryRoot } from "~/components/error-boundary/error-boundary";
+import { ErrorBoundary as ErrorBoundaryRoot } from "./components/error-boundary/error-boundary";
 import "./styles/reset.css";
 import "./styles/global.css";
 import "./styles/theme.css";
