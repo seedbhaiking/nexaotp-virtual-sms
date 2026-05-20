@@ -1,49 +1,42 @@
-import { useState } from 'react';
-import { IconPlus, IconEdit, IconTrash } from '@tabler/icons-react';
-import { NUMBER_RANGES } from '~/data/mock-data';
-import type { NumberRange } from '~/data/mock-data';
-import styles from './range-management.module.css';
+import { useState } from "react";
+import { IconPlus, IconEdit, IconTrash } from "@tabler/icons-react";
+import { NUMBER_RANGES, type NumberRange } from "~/data/mock-data";
+import styles from "./range-management.module.css";
 
-interface RangeManagementProps {
-  className?: string;
-}
-
-export function RangeManagement({ className }: RangeManagementProps) {
+export function RangeManagement() {
   const [ranges, setRanges] = useState<NumberRange[]>(NUMBER_RANGES);
 
-  const handleDelete = (id: string) => setRanges((prev) => prev.filter((r) => r.id !== id));
+  const deleteRange = (id: string) => {
+    if (confirm("Delete this range?")) {
+      setRanges((prev) => prev.filter((r) => r.id !== id));
+    }
+  };
 
   return (
-    <div className={`${styles.container} ${className ?? ''}`}>
-      <div className={styles.header}>
-        <h3 className={styles.title}>Range Management</h3>
-        <button className={styles.addBtn}>
-          <IconPlus size={14} /> Add Range
-        </button>
+    <div className={styles.container}>
+      <div className={styles.toolbar}>
+        <span className={styles.toolbarTitle}>Number Ranges</span>
+        <button className={styles.addBtn} type="button"><IconPlus size={14} /> Add Range</button>
       </div>
-      <table className={styles.table}>
+      <table>
         <thead>
           <tr>
-            <th className={styles.th}>Prefix</th>
-            <th className={styles.th}>Service</th>
-            <th className={styles.th}>Total OTPs</th>
-            <th className={styles.th}>Actions</th>
+            <th>Prefix</th>
+            <th>Service</th>
+            <th>Total OTPs</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          {ranges.map((range) => (
-            <tr key={range.id} className={styles.tr}>
-              <td className={styles.td}><span className={styles.prefix}>#{range.prefix}</span></td>
-              <td className={styles.td}>{range.serviceName}</td>
-              <td className={styles.td}>{range.totalOtps.toLocaleString()}</td>
-              <td className={styles.td}>
+          {ranges.map((r) => (
+            <tr key={r.id}>
+              <td><span className={styles.prefix}># {r.prefix}</span></td>
+              <td><span className={styles.service}>{r.serviceName}</span></td>
+              <td><span className={styles.otps}>{r.totalOtps.toLocaleString()}</span></td>
+              <td>
                 <div className={styles.actions}>
-                  <button className={styles.iconBtn} title="Edit">
-                    <IconEdit size={13} />
-                  </button>
-                  <button className={`${styles.iconBtn} ${styles.delete}`} onClick={() => handleDelete(range.id)} title="Delete">
-                    <IconTrash size={13} />
-                  </button>
+                  <button className={styles.actionBtn} type="button"><IconEdit size={14} /></button>
+                  <button className={`${styles.actionBtn} ${styles.delete}`} type="button" onClick={() => deleteRange(r.id)}><IconTrash size={14} /></button>
                 </div>
               </td>
             </tr>

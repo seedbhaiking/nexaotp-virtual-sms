@@ -1,97 +1,92 @@
-.chartsRow {
+.grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
 }
 
-.chart {
+.card {
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5);
 }
 
-.chartHeader {
+.cardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
-.chartTitle {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text-secondary);
+.cardTitle {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .liveBadge {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: 2px var(--space-2);
+  gap: 4px;
+  padding: 2px 8px;
   background: var(--color-success-muted);
-  border: 1px solid var(--color-success);
+  color: var(--color-success);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
-  color: var(--color-success);
+  font-weight: 600;
 }
 
 .liveDot {
   width: 6px;
   height: 6px;
-  background: var(--color-success);
   border-radius: 50%;
-  animation: blink 1.5s ease-in-out infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  background: var(--color-success);
+  animation: pulse 2s infinite;
 }
 
 .bars {
   display: flex;
   align-items: flex-end;
   gap: var(--space-2);
-  height: 120px;
+  height: 100px;
 }
 
 .barGroup {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
+  gap: 4px;
   flex: 1;
 }
 
 .bar {
   width: 100%;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-radius: 4px 4px 0 0;
   min-height: 4px;
-  transition: height 0.3s ease;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+  transition: height 0.4s;
 }
 
 .barLabel {
-  font-size: 10px;
+  font-size: 9px;
   color: var(--color-text-muted);
   text-align: center;
-  white-space: nowrap;
+  width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 52px;
+  white-space: nowrap;
 }
 
-.barValue {
-  font-size: 10px;
-  color: var(--color-text-secondary);
-  font-weight: 600;
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
-@media (max-width: 640px) {
-  .chartsRow {
+@media (max-width: 600px) {
+  .grid {
     grid-template-columns: 1fr;
   }
 }

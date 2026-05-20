@@ -1,28 +1,48 @@
-import { IconUsers, IconPhone, IconMessages, IconWallet } from '@tabler/icons-react';
-import { ACTIVE_SESSIONS } from '~/data/mock-data';
-import styles from './analytics-dashboard.module.css';
+import { IconUsers, IconPhone, IconMessageCircle, IconCurrencyDollar } from "@tabler/icons-react";
+import { ACTIVE_SESSIONS, OTP_MESSAGES } from "~/data/mock-data";
+import styles from "./analytics-dashboard.module.css";
 
-interface AnalyticsDashboardProps {
-  className?: string;
-}
+const KPI_CARDS = [
+  {
+    label: "Active Sessions",
+    value: ACTIVE_SESSIONS.length,
+    icon: <IconUsers size={20} />,
+    color: "var(--color-primary)",
+    bg: "var(--color-primary-muted)",
+  },
+  {
+    label: "Numbers Allocated",
+    value: ACTIVE_SESSIONS.filter((s) => s.allocatedNumber).length,
+    icon: <IconPhone size={20} />,
+    color: "var(--color-secondary)",
+    bg: "var(--color-secondary-muted)",
+  },
+  {
+    label: "OTPs Received",
+    value: OTP_MESSAGES.length,
+    icon: <IconMessageCircle size={20} />,
+    color: "var(--color-accent)",
+    bg: "var(--color-accent-muted)",
+  },
+  {
+    label: "API Balance",
+    value: "$3.20",
+    icon: <IconCurrencyDollar size={20} />,
+    color: "var(--color-success)",
+    bg: "var(--color-success-muted)",
+  },
+];
 
-export function AnalyticsDashboard({ className }: AnalyticsDashboardProps) {
-  const activeNumbers = ACTIVE_SESSIONS.filter((s) => s.allocatedNumber).length;
-
-  const KPI_ITEMS = [
-    { label: 'Active Sessions', icon: <IconUsers size={14} />, value: ACTIVE_SESSIONS.length, sub: 'Current users online' },
-    { label: 'Active Numbers', icon: <IconPhone size={14} />, value: activeNumbers, sub: 'Numbers in use' },
-    { label: 'Total OTPs', icon: <IconMessages size={14} />, value: '113,852', sub: 'OTPs processed' },
-    { label: 'API Balance', icon: <IconWallet size={14} />, value: '$3.20', sub: 'Available credits' },
-  ];
-
+export function AnalyticsDashboard() {
   return (
-    <div className={`${styles.grid} ${className ?? ''}`}>
-      {KPI_ITEMS.map((kpi) => (
-        <div key={kpi.label} className={styles.kpiCard}>
-          <p className={styles.kpiLabel}>{kpi.icon} {kpi.label}</p>
-          <p className={styles.kpiValue}>{kpi.value}</p>
-          <p className={styles.kpiSub}>{kpi.sub}</p>
+    <div className={styles.grid}>
+      {KPI_CARDS.map((kpi) => (
+        <div key={kpi.label} className={styles.card}>
+          <div className={styles.iconRow}>
+            <div className={styles.icon} style={{ background: kpi.bg, color: kpi.color }}>{kpi.icon}</div>
+          </div>
+          <div className={styles.value}>{kpi.value}</div>
+          <div className={styles.label}>{kpi.label}</div>
         </div>
       ))}
     </div>

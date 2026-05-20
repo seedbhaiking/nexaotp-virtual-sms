@@ -1,64 +1,67 @@
 .page {
+  flex: 1;
   display: flex;
-  min-height: calc(100vh - 60px - 65px);
+  gap: 0;
 }
 
 .main {
   flex: 1;
   padding: var(--space-8);
-  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-.heading {
-  font-size: var(--text-2xl);
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pageTitle {
+  font-size: var(--text-xl);
   font-weight: 700;
   color: var(--color-text-primary);
-  margin-bottom: var(--space-2);
 }
 
-.subheading {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-8);
-}
-
-.stepIndicator {
+.content {
   display: flex;
-  align-items: center;
-  gap: 0;
-  margin-bottom: var(--space-8);
+  gap: var(--space-6);
+  align-items: flex-start;
+  flex-wrap: wrap;
 }
 
-.step {
+.wizard {
+  flex: 1;
+  min-width: 300px;
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  background: var(--color-bg-elevated);
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.stepCard {
+  background: var(--color-bg-card);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
 }
 
-.step.active {
-  background: var(--color-primary-muted);
-  border-color: var(--color-primary);
-  color: var(--color-nav-active-text);
-}
-
-.step.done {
-  background: var(--color-success-muted);
-  border-color: var(--color-success);
-  color: var(--color-success);
+.stepHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .stepNum {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--color-bg-hover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,66 +70,42 @@
   flex-shrink: 0;
 }
 
-.step.active .stepNum {
+.stepNum.active {
   background: var(--color-primary);
-  color: white;
+  color: #fff;
 }
 
-.step.done .stepNum {
+.stepNum.done {
   background: var(--color-success);
-  color: white;
+  color: #fff;
 }
 
-.connector {
-  width: 40px;
-  height: 1px;
-  background: var(--color-border);
-}
-
-.content {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-}
-
-.navButtons {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border);
-}
-
-.btnNext {
-  padding: var(--space-3) var(--space-6);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  color: white;
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 16px var(--color-primary-glow);
-}
-
-.btnNext:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btnBack {
-  padding: var(--space-3) var(--space-6);
+.stepNum.inactive {
   background: var(--color-bg-elevated);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
+  color: var(--color-text-muted);
 }
 
-.btnBack:hover {
-  background: var(--color-bg-hover);
+.stepTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.stepSubtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .main {
+    padding: var(--space-5);
+  }
+
+  .sidebar {
+    width: 100%;
+  }
 }

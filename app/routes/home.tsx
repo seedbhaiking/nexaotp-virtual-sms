@@ -1,21 +1,24 @@
-import styles from './home.module.css';
-import { SidebarNavigation } from '~/blocks/home/sidebar-navigation';
-import { StatusOverviewCard } from '~/blocks/home/status-overview-card';
-import { QuickActionsSection } from '~/blocks/home/quick-actions-section';
-import { WatermarkMessageDisplay } from '~/blocks/home/watermark-message-display';
+import { SidebarNav } from "~/components/sidebar-nav/sidebar-nav";
+import { StatusOverview } from "~/blocks/home/status-overview";
+import { QuickActions } from "~/blocks/home/quick-actions";
+import { WatermarkMessage } from "~/blocks/home/watermark-message";
+import styles from "./home.module.css";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div className={styles.page}>
-      <SidebarNavigation />
+      <SidebarNav className={styles.sidebar} />
       <main className={styles.main}>
-        <h1 className={styles.heading}>Dashboard</h1>
-        <p className={styles.subheading}>Manage your virtual numbers and OTP sessions</p>
-        <div className={styles.grid}>
-          <WatermarkMessageDisplay />
-          <StatusOverviewCard />
-          <QuickActionsSection />
+        <div>
+          <h1 className={styles.pageTitle}>Dashboard</h1>
+          <p className={styles.sectionTitle}>Your session overview</p>
         </div>
+        <StatusOverview />
+        <div>
+          <p className={styles.sectionTitle}>Quick Actions</p>
+          <QuickActions />
+        </div>
+        <WatermarkMessage />
       </main>
     </div>
   );

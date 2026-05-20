@@ -9,7 +9,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(12px);
+  gap: var(--space-4);
 }
 
 .logo {
@@ -17,6 +17,7 @@
   align-items: center;
   gap: var(--space-2);
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .logoIcon {
@@ -27,13 +28,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #fff;
   flex-shrink: 0;
 }
 
-.logoText {
-  font-size: var(--text-lg);
+.logoName {
+  font-family: var(--family-display);
   font-weight: 700;
+  font-size: var(--text-lg);
   color: var(--color-text-primary);
   letter-spacing: -0.02em;
 }
@@ -41,10 +43,10 @@
 .center {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
-.statusBadge {
+.balanceBadge {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -56,31 +58,19 @@
   color: var(--color-text-secondary);
 }
 
+.balanceAmount {
+  color: var(--color-success);
+  font-weight: 600;
+  font-family: var(--family-mono);
+}
+
 .statusDot {
   width: 8px;
   height: 8px;
-  background: var(--color-success);
   border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 6px var(--color-success);
   flex-shrink: 0;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.balanceBadge {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-primary-muted);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-full);
-  font-size: var(--text-sm);
-  color: var(--color-nav-active-text);
-  font-weight: 500;
 }
 
 .right {
@@ -89,28 +79,57 @@
   gap: var(--space-3);
 }
 
-.avatar {
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navLink:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.navLink.active {
+  background: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+}
+
+.userBtn {
   width: 36px;
   height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border: none;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: 600;
+  color: #fff;
   font-size: var(--text-sm);
-  cursor: pointer;
-  border: 2px solid var(--color-border-strong);
-  transition: border-color 0.2s;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-.avatar:hover {
-  border-color: var(--color-primary);
-}
+@media (max-width: 768px) {
+  .navLinks {
+    display: none;
+  }
 
-.sessionLabel {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  font-family: var(--family-mono);
+  .balanceBadge {
+    display: none;
+  }
 }

@@ -1,31 +1,20 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
-
 import type { Route } from "./+types/root";
 import colorSchemeApi from "@dazl/color-scheme/client?url";
 import { ErrorBoundary as ErrorBoundaryRoot } from "~/components/error-boundary/error-boundary";
-
 import "./styles/reset.css";
 import "./styles/global.css";
 import "./styles/theme.css";
 import { useColorScheme } from "@dazl/color-scheme/react";
 import favicon from "/favicon.svg";
-
-import { TopNavigationBar } from "./blocks/__global/top-navigation-bar";
-import { FooterLinks } from "./blocks/__global/footer-links";
+import { NavigationBar } from "./blocks/__global/navigation-bar";
+import { Footer } from "./blocks/__global/footer";
 import styles from "./root.module.css";
 
 export const links: Route.LinksFunction = () => [
-  {
-    rel: "icon",
-    href: favicon,
-    type: "image/svg+xml",
-  },
+  { rel: "icon", href: favicon, type: "image/svg+xml" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
   {
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
@@ -44,13 +33,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <header>
-          <TopNavigationBar />
-        </header>
-        <div className={styles.appBody}>
-          {children}
+        <div className={styles.appWrapper}>
+          <NavigationBar />
+          <div className={styles.appBody}>
+            {children}
+          </div>
+          <Footer />
         </div>
-        <FooterLinks />
         <ScrollRestoration />
         <Scripts />
       </body>

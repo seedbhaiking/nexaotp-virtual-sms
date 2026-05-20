@@ -1,48 +1,42 @@
-import { ACTIVE_SESSIONS } from '~/data/mock-data';
-import styles from './active-sessions-monitor.module.css';
+import { ACTIVE_SESSIONS } from "~/data/mock-data";
+import styles from "./active-sessions-monitor.module.css";
 
-interface ActiveSessionsMonitorProps {
-  className?: string;
+function timeAgo(date: Date): string {
+  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (seconds < 60) return `${seconds}s ago`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+  return `${Math.floor(seconds / 3600)}h ago`;
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-export function ActiveSessionsMonitor({ className }: ActiveSessionsMonitorProps) {
+export function ActiveSessionsMonitor() {
   return (
-    <div className={`${styles.container} ${className ?? ''}`}>
-      <div className={styles.header}>
-        <h3 className={styles.title}>Active Sessions</h3>
-        <span className={styles.count}>{ACTIVE_SESSIONS.length} sessions</span>
+    <div className={styles.container}>
+      <div className={styles.toolbar}>
+        <span className={styles.toolbarTitle}>Active Sessions</span>
+        <span className={styles.count}>{ACTIVE_SESSIONS.length} active</span>
       </div>
-      <table className={styles.table}>
+      <table>
         <thead>
           <tr>
-            <th className={styles.th}>IP Address</th>
-            <th className={styles.th}>Session ID</th>
-            <th className={styles.th}>Created</th>
-            <th className={styles.th}>Allocated Number</th>
+            <th>IP Address</th>
+            <th>Session ID</th>
+            <th>Allocated Number</th>
+            <th>Created</th>
           </tr>
         </thead>
         <tbody>
           {ACTIVE_SESSIONS.map((session) => (
-            <tr key={session.id} className={styles.tr}>
-              <td className={styles.td}><span className={styles.ip}>{session.ip}</span></td>
-              <td className={styles.td}><span className={styles.sessionId}>{session.sessionId}</span></td>
-              <td className={styles.td}>{formatDate(session.createdAt)}</td>
-              <td className={styles.td}>
+            <tr key={session.id}>
+              <td><span className={styles.ip}>{session.ip}</span></td>
+              <td><span className={styles.sessionId}>{session.sessionId}</span></td>
+              <td>
                 {session.allocatedNumber ? (
-                  <span className={styles.numberBadge}>{session.allocatedNumber}</span>
+                  <span className={styles.number}>{session.allocatedNumber}</span>
                 ) : (
-                  <span className={styles.none}>None</span>
+                  <span className={styles.noNumber}>No number</span>
                 )}
               </td>
+              <td><span className={styles.time}>{timeAgo(session.createdAt)}</span></td>
             </tr>
           ))}
         </tbody>
