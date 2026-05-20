@@ -1,0 +1,231 @@
+{
+  "title": "NexaOTP Virtual SMS Platform",
+  "description": "NexaOTP is a web-based virtual SMS platform that provides temporary phone numbers for receiving OTP verification codes. Users can access the service without registration via session-based tracking, select from available services and countries, and monitor incoming messages in real-time. The platform includes a comprehensive admin suite for managing services, countries, number ranges, and system health monitoring.",
+  "globalHeaderBlocks": [
+    {
+      "name": "Top Navigation Bar",
+      "description": "Fixed header containing the NexaOTP logo on the left, user session status in the center, and quick action icons (notifications, user menu) on the right. Displays current session information and provides access to admin panel link if admin session is active.",
+      "id": "73e90b77-b943-496a-a5de-42df4c45f564"
+    },
+    {
+      "name": "Sidebar Menu",
+      "description": "Persistent left sidebar with vertical navigation menu. Contains links to Dashboard, Get Number, OTP Console, and Admin Panel (conditionally visible). Provides quick access to all main application sections and maintains active page highlighting.",
+      "id": "d708c171-66db-432e-853c-7de2ddf7aa97"
+    }
+  ],
+  "globalFooterBlocks": [
+    {
+      "name": "Footer Information",
+      "description": "Bottom footer section displaying copyright information, API status indicator, and links to support or documentation. Shows current system status and provides contact information for technical support.",
+      "id": "9a29d32d-86db-4942-8f5e-26b99accc45e"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Dashboard",
+      "description": "Home page displaying the user's current session status, active virtual number (if allocated), assigned service, and time remaining on the 30-minute lease. Includes quick action buttons to get a new number or access the OTP console, and displays the global watermark message managed by administrators.",
+      "uri": "/",
+      "blocks": [
+        {
+          "name": "Status Overview Card",
+          "description": "Prominent card showing the currently active virtual number, its assigned service name, and countdown timer for lease expiration. Displays 'No number allocated' state with call-to-action if no active number exists.",
+          "id": "8520abdc-763e-4c96-aecc-5345d54662a9"
+        },
+        {
+          "name": "Quick Actions Section",
+          "description": "Grid of action buttons including 'Get Number' (opens wizard), 'OTP Console' (navigates to console), and conditional 'Admin Panel' link visible only to authenticated administrators.",
+          "id": "84e84960-f796-45bd-8e3c-33c3e5d3a799"
+        },
+        {
+          "name": "Watermark Message Block",
+          "description": "Displays the global watermark or system alert message configured by administrators. Appears prominently on the dashboard for all users to view important announcements.",
+          "id": "c0d7f3c7-92f1-457b-af00-ac443f7b3aa0"
+        },
+        {
+          "name": "Session Information",
+          "description": "Shows current session ID, IP address, and session creation timestamp. Provides users with their unique session identifier for reference.",
+          "id": "59263a5c-c244-4714-abe7-11ebce7a82a5"
+        }
+      ],
+      "id": "df00f4b2-0995-4663-96c2-c1c0a65951cf"
+    },
+    {
+      "name": "Get Number Wizard",
+      "description": "Multi-step wizard interface guiding users through the process of obtaining a virtual number. Includes service selection, country filtering, and number range selection with confirmation and API integration.",
+      "uri": "/get-number",
+      "blocks": [
+        {
+          "name": "Wizard Step Indicator",
+          "description": "Visual progress indicator showing current step (1-3) with labels for Service Selection, Country Selection, and Range Selection. Helps users understand their position in the wizard flow.",
+          "id": "61b91ac8-85a2-499d-9e10-be44045e51f8"
+        },
+        {
+          "name": "Service Selection Step",
+          "description": "Displays a filterable list of all enabled services (e.g., Instagram, Telegram). Users select one service to proceed to the next step. Includes search functionality and service status indicators.",
+          "id": "5b901479-cb27-4d07-ade4-082c4780a312"
+        },
+        {
+          "name": "Country Selection Step",
+          "description": "Shows countries available for the previously selected service. Includes filtering and search capabilities. Displays country flags, names, and availability status for each option.",
+          "id": "452cc65b-6363-4d3f-a1d4-6bb64be8f522"
+        },
+        {
+          "name": "Range Selection Step",
+          "description": "Allows users to select specific number prefixes or ranges for the chosen service and country. Displays prefix options with statistics on total OTPs processed and success rates.",
+          "id": "b524f7bf-43d3-4a32-a800-8cc208d5b154"
+        },
+        {
+          "name": "Confirmation and Action",
+          "description": "Summary of selected options (service, country, range) with a prominent 'Get Number' button. Upon confirmation, the system calls the external API, saves the lease to the database, and redirects to the Dashboard.",
+          "id": "f9f7d072-1456-4c44-8741-60cc0a27cd39"
+        }
+      ],
+      "id": "4db2091b-4307-4c41-90ef-08d2f70ce40d"
+    },
+    {
+      "name": "OTP Console",
+      "description": "Real-time monitoring interface for viewing incoming OTP messages for the currently active number. Features automated polling every 10 seconds and manual refresh capability, displaying a live activity feed with message details and timestamps.",
+      "uri": "/console",
+      "blocks": [
+        {
+          "name": "Console Header",
+          "description": "Shows the currently active number, assigned service name, and lease expiration countdown. Includes manual 'Refresh' button and toggle for automatic polling (10-second intervals).",
+          "id": "e0c0a2e0-37ea-43f4-b45b-1009e1daf5c9"
+        },
+        {
+          "name": "Empty State",
+          "description": "Displays when no number is allocated or no OTPs have been received. Shows 'No number allocated' message with a call-to-action button linking to the Get Number wizard.",
+          "id": "bf288e51-2190-4be1-aaa0-2279ab41e55c"
+        },
+        {
+          "name": "Analytics Charts",
+          "description": "Two side-by-side bar charts displaying service/platform distribution and country distribution of received OTPs. Provides visual insights into message activity patterns.",
+          "id": "098ea6de-68a3-4ab2-a1aa-1f0c0d0cb78e"
+        },
+        {
+          "name": "OTP Activity Feed",
+          "description": "Tabular view of all received OTP messages with columns for phone number, OTP code, service/platform, country, timestamp, and status. Supports sorting and filtering by date range. Updates automatically via background polling every 10 seconds.",
+          "id": "426a244d-2f3c-4129-a654-72aa53b43467"
+        },
+        {
+          "name": "Search and Filter Bar",
+          "description": "Search box for filtering OTP records by phone number or platform. Date range picker for viewing historical messages. Displays total entry count.",
+          "id": "bf923739-5bf3-4b22-bc61-2a00f828574d"
+        }
+      ],
+      "id": "11577cb7-0340-4b08-a324-993f0c257350"
+    },
+    {
+      "name": "Admin Panel",
+      "description": "Secure administration dashboard (password-protected) for managing services, countries, ranges, and monitoring system health. Includes analytics, inventory management, system settings, and user session tracking.",
+      "uri": "/admin",
+      "blocks": [
+        {
+          "name": "Admin Authentication",
+          "description": "Password-protected access gate. Displays a secure login form requiring admin credentials before granting access to the admin panel. Validates credentials against stored settings.",
+          "id": "f9fe74e0-6cdc-4a7d-b583-0d9a0136d420"
+        },
+        {
+          "name": "Analytics Dashboard",
+          "description": "Key performance indicators displayed as cards showing Total Active Sessions, Total Active Numbers, Total OTPs Received, and Current API Provider Balance. Provides real-time system health overview.",
+          "id": "1eed8aa1-0567-4424-934f-2704a8dada1a"
+        },
+        {
+          "name": "Services Management",
+          "description": "CRUD interface for managing services. Displays table of all services with name, status, and action buttons. Includes forms to add new services, edit existing ones, and delete with confirmation prompts.",
+          "id": "9c3bb102-6151-49f3-b7b5-9d1a593e7e8c"
+        },
+        {
+          "name": "Countries Management",
+          "description": "CRUD interface for managing service-country mappings. Displays table of available countries with associated services. Allows adding, editing, and deleting country-service relationships with confirmation dialogs.",
+          "id": "d273bc64-c7a6-4966-9618-6159ff8a0a06"
+        },
+        {
+          "name": "Ranges Management",
+          "description": "CRUD interface for managing number prefix ranges. Displays table of ranges with prefix, associated service, country, and statistics (total OTPs processed). Supports add, edit, and delete operations.",
+          "id": "83983f79-a92b-45e1-8d13-517d6102fc48"
+        },
+        {
+          "name": "System Settings",
+          "description": "Configuration section for updating global watermark text, changing admin access password, and viewing live API balance from the external provider. Includes save confirmation and validation.",
+          "id": "f7699f24-2569-47ee-8331-96f5df089477"
+        },
+        {
+          "name": "Active Sessions Monitor",
+          "description": "Displays list of all active user sessions with IP addresses, session creation dates, and current status. Allows administrators to view and manage active user sessions.",
+          "id": "ba1c9da2-d285-43b5-a11f-e62e9f5ca7b5"
+        },
+        {
+          "name": "Data Maintenance",
+          "description": "Administrative controls for manual database cleanup, including expiring old number leases and purging expired session data. Displays last maintenance timestamp and provides manual trigger button.",
+          "id": "87d31ab5-96f3-43bd-addb-ed0256b485d7"
+        }
+      ],
+      "id": "737e5cde-d18a-422c-bda6-000679be0328"
+    }
+  ],
+  "features": [
+    {
+      "name": "Session-Based Access",
+      "description": "Automatic tracking of user interactions via unique session IDs without requiring user registration or login. Each visitor receives a unique session identifier that persists throughout their browsing session, enabling personalized number allocation and OTP tracking.",
+      "id": "a3a69125-4af5-4dcc-851e-b15413e67fa5"
+    },
+    {
+      "name": "Service Wizard",
+      "description": "Streamlined multi-step wizard guiding users through service selection, country filtering, and number range selection. Provides an intuitive interface for obtaining virtual numbers with real-time availability and statistics display.",
+      "id": "436a592c-c084-4052-a06e-2c431d7931f5"
+    },
+    {
+      "name": "Dynamic Number Allocation",
+      "description": "Real-time retrieval of virtual numbers from an external API provider with automatic fail-safe dummy number generation if the API is unavailable. Ensures users can always obtain a number for their session.",
+      "id": "ddb6bd82-6d99-497a-863f-840740c81620"
+    },
+    {
+      "name": "Real-Time OTP Monitoring",
+      "description": "Dedicated console displaying incoming SMS messages and OTP codes for the active session's allocated number. Includes live activity feed with timestamps, service names, and message details.",
+      "id": "2162ebe8-4876-4410-9e56-577e1ff0b677"
+    },
+    {
+      "name": "Automated Background Polling",
+      "description": "Background process continuously synchronizing with the external API every 5 seconds to fetch new messages and update the local database. Provides real-time message delivery without manual intervention.",
+      "id": "27a8e430-d0c7-4721-ab84-0ff974037c40"
+    },
+    {
+      "name": "Secure Admin Dashboard",
+      "description": "Password-protected administration interface providing full control over services, countries, and number ranges. Includes CRUD operations, system monitoring, and global communication capabilities for administrators.",
+      "id": "77a6b16a-3f98-4830-936b-0824aed31861"
+    },
+    {
+      "name": "Inventory Management",
+      "description": "Complete CRUD operations for managing Services, Countries, and Number Ranges. Allows administrators to add, edit, delete, and organize the platform's available options with full control.",
+      "id": "6471119b-ac63-477e-a332-c23b4fcddd62"
+    },
+    {
+      "name": "System Monitoring",
+      "description": "Real-time visibility into active sessions, total OTPs received, and current API provider balance. Displays key performance indicators and system health metrics on the admin dashboard.",
+      "id": "ffb86fe0-5c46-4ecf-ae7d-c9d39440a48b"
+    },
+    {
+      "name": "Global Communications",
+      "description": "Ability for administrators to broadcast watermark messages or system alerts to all active users. Enables important announcements and notifications displayed on the user dashboard.",
+      "id": "3869806e-d852-4e0b-83f2-0b8be36db042"
+    },
+    {
+      "name": "Data Maintenance",
+      "description": "Automatic cleanup of expired number leases and session data. Includes manual maintenance controls for administrators and scheduled background processes to keep the database clean and optimized.",
+      "id": "96985b53-a83c-45be-9ddf-4ab726797ad5"
+    },
+    {
+      "name": "API Integration",
+      "description": "Seamless integration with external SMS provider API for number retrieval, message fetching, and balance checking. Includes header-based authentication and error handling with fail-safe mechanisms.",
+      "id": "af072b26-1780-42df-9e2d-9aedef62c460"
+    },
+    {
+      "name": "Analytics and Reporting",
+      "description": "Visual analytics displaying service distribution, country distribution, and OTP activity trends. Includes charts, statistics, and historical data filtering for both users and administrators.",
+      "id": "a76bcb9e-7de2-4320-9789-b1b1d90167fb"
+    }
+  ],
+  "stylingGuidelines": "Dark-themed modern dashboard design with a clean, professional aesthetic. Use a color palette featuring deep purples, blues, and grays with accent colors for interactive elements. Apply rounded corners to buttons and cards, use sans-serif fonts for readability, and maintain consistent spacing throughout the interface.",
+  "technicalDetails": "Framework: Python Flask. Database: SQLite for services, ranges, logs, and settings. External API: Base URL http://185.190.142.81/api/v1/ with header-based API Key authentication. Background processing: Thread-based polling every 5 seconds for logs and every 60 seconds for database maintenance. Fail-safe: Generate masked dummy numbers if external API is unavailable."
+}
