@@ -1,56 +1,57 @@
+import { IconChartBar } from "@tabler/icons-react";
+import { OTP_MESSAGES } from "../../data/mock-data";
 import styles from "./analytics-charts.module.css";
 
-interface ChartData {
-  label: string;
-  value: number;
-  color?: string;
+function countBy<T>(items: T[], key: keyof T): Record<string, number> {
+  return items.reduce<Record<string, number>>((acc, item) => {
+    const k = String(item[key]);
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {});
 }
 
-interface AnalyticsChartsProps {
-  serviceData: ChartData[];
-  countryData: ChartData[];
-}
+const BAR_COLORS = ["#7c3aed", "#3b82f6", "#06b6d4", "#10b981", "#f59e0b", "#ef4444"];
 
-const SERVICE_COLORS = ["#7c3aed", "#3b82f6", "#06b6d4", "#10b981", "#f59e0b", "#ef4444"];
-const COUNTRY_COLORS = ["#7c3aed", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#3b82f6"];
+function BarChart({ data, title }: { data: Record<string, number>; title: string }) {
+  const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(...entries.map(([, v]) => v), 1);
 
-function BarChart({ data, colors }: { data: ChartData[]; colors: string[] }) {
-  const max = Math.max(...data.map((d) => d.value), 1);
   return (
     <div className={styles.chart}>
-      {data.map((item, i) => (
-        <div key={item.label} className={styles.bar}>
-          <div className={styles.barTrack}>
-            <div
-              className={styles.barFill}
-              style={{ height: `${(item.value / max) * 100}%`, background: colors[i % colors.length] }}
-            />
+      <div className={styles.chartHeader}>
+        <IconChartBar size={14} />
+        <span className={styles.chartTitle}>{title}</span>
+        <span className={styles.liveBadge}>LIVE</span>
+      </div>
+      <div className={styles.bars}>
+        {entries.map(([label, value], i) => (
+          <div key={label} className={styles.barItem}>
+            <div className={styles.barTrack}>
+              <div
+                className={styles.barFill}
+                style={{
+                  height: `${(value / max) * 100}%`,
+                  background: BAR_COLORS[i % BAR_COLORS.length],
+                }}
+              />
+            </div>
+            <span className={styles.barLabel}>{label}</span>
+            <span className={styles.barValue}>{value}</span>
           </div>
-          <span className={styles.barLabel}>{item.label}</span>
-          <span className={styles.barValue}>{item.value}</span>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
 
-export function AnalyticsCharts({ serviceData, countryData }: AnalyticsChartsProps) {
+export function AnalyticsCharts() {
+  const byService = countBy(OTP_MESSAGES, "service");
+  const byCountry = countBy(OTP_MESSAGES, "country");
+
   return (
-    <div className={styles.grid}>
-      <div className={styles.chartCard}>
-        <div className={styles.chartHeader}>
-          <span className={styles.chartTitle}>Service / Platform</span>
-          <span className={styles.liveBadge}>LIVE</span>
-        </div>
-        <BarChart data={serviceData} colors={SERVICE_COLORS} />
-      </div>
-      <div className={styles.chartCard}>
-        <div className={styles.chartHeader}>
-          <span className={styles.chartTitle}>Country</span>
-          <span className={styles.liveBadge}>LIVE</span>
-        </div>
-        <BarChart data={countryData} colors={COUNTRY_COLORS} />
-      </div>
+    <div className={styles.wrapper}>
+      <BarChart data={byService} title="Service / Platform" />
+      <BarChart data={byCountry} title="Country" />
     </div>
   );
 }

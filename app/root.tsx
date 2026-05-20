@@ -7,8 +7,9 @@ import "./styles/global.css";
 import "./styles/theme.css";
 import { useColorScheme } from "@dazl/color-scheme/react";
 import favicon from "/favicon.svg";
-import { NavigationBar } from "./blocks/__global/navigation-bar";
-import { Footer } from "./blocks/__global/footer";
+import { TopNavigationBar } from "./blocks/__global/top-navigation-bar";
+import { SidebarMenu } from "./blocks/__global/sidebar-menu";
+import { FooterInformation } from "./blocks/__global/footer-information";
 import styles from "./root.module.css";
 
 export const links: Route.LinksFunction = () => [
@@ -34,10 +35,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <div className={styles.appWrapper}>
-          <NavigationBar />
-          <div className={styles.appBody}>
-            {children}
-            <Footer />
+          <SidebarMenu />
+          <div className={styles.mainColumn}>
+            <TopNavigationBar />
+            <main className={styles.content}>
+              {children}
+            </main>
+            <FooterInformation />
           </div>
         </div>
         <ScrollRestoration />

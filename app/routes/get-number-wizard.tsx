@@ -1,110 +1,95 @@
 import { useState } from "react";
-import { SERVICES, COUNTRIES, NUMBER_RANGES } from "~/data/mock-data";
-import type { Service, Country, NumberRange } from "~/data/mock-data";
-import { WizardProgressIndicator } from "~/blocks/get-number-wizard/wizard-progress-indicator";
-import { ServiceSelectionStep } from "~/blocks/get-number-wizard/service-selection-step";
-import { CountrySelectionStep } from "~/blocks/get-number-wizard/country-selection-step";
-import { NumberRangeSelectionStep } from "~/blocks/get-number-wizard/number-range-selection-step";
-import { ConfirmationAndSubmission } from "~/blocks/get-number-wizard/confirmation-and-submission";
+import { WizardStepIndicator } from "../blocks/get-number-wizard/wizard-step-indicator";
+import { ServiceSelectionStep } from "../blocks/get-number-wizard/service-selection-step";
+import { CountrySelectionStep } from "../blocks/get-number-wizard/country-selection-step";
+import { RangeSelectionStep } from "../blocks/get-number-wizard/range-selection-step";
+import { ConfirmationAndAction } from "../blocks/get-number-wizard/confirmation-and-action";
+import { SERVICES, COUNTRIES, NUMBER_RANGES } from "../data/mock-data";
 import styles from "./get-number-wizard.module.css";
 
+type WizardStep = 1 | 2 | 3 | 4;
+
 export default function GetNumberWizardPage() {
-  const [step, setStep] = useState(0);
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
-  const [selectedRange, setSelectedRange] = useState<NumberRange | null>(null);
+  const [step, setStep] = useState<WizardStep>(1);
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
+  const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
+  const [selectedRangeId, setSelectedRangeId] = useState<string | null>(null);
 
-  const completedSteps: number[] = [];
-  if (selectedService) completedSteps.push(0);
-  if (selectedCountry) completedSteps.push(1);
-  if (selectedRange) completedSteps.push(2);
+  const selectedService = SERVICES.find((s) => s.id === selectedServiceId) ?? null;
+  const selectedCountry = COUNTRIES.find((c) => c.id === selectedCountryId) ?? null;
+  const selectedRange = NUMBER_RANGES.find((r) => r.id === selectedRangeId) ?? null;
 
-  const handleServiceSelect = (service: Service) => {
-    setSelectedService(service);
-    setSelectedCountry(null);
-    setSelectedRange(null);
-    setStep(1);
-  };
+  const goNext = () => setStep((s) => Math.min(s + 1, 4) as WizardStep);
+  const goBack = () => setStep((s) => Math.max(s - 1, 1) as WizardStep);
 
-  const handleCountrySelect = (country: Country) => {
-    setSelectedCountry(country);
-    setSelectedRange(null);
-    setStep(2);
-  };
-
-  const handleRangeSelect = (range: NumberRange) => {
-    setSelectedRange(range);
-    setStep(3);
+  const canProceed = () => {
+    if (step === 1) return selectedServiceId !== null;
+    if (step === 2) return selectedCountryId !== null;
+    if (step === 3) return selectedRangeId !== null;
+    return false;
   };
 
   return (
-    <main className={styles.page}>
-      <div className={styles.container}>
-        <div className={styles.pageHeader}>
-          <h1 className={styles.pageTitle}>Get Number</h1>
-          <p className={styles.pageSubtitle}>Allocate a virtual number for OTP verification</p>
-        </div>
-        <WizardProgressIndicator
-          currentStep={step}
-          onStepClick={setStep}
-          completedSteps={completedSteps}
-        />
-        <div className={styles.card}>
-          {step === 0 && (
+    <div className={styles.page}>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>Get Number</h1>
+        <p className={styles.pageSubtitle}>Follow the steps to obtain your virtual number</p>
+      </div>
+
+      <div className={styles.wizardCard}>
+        <WizardStepIndicator currentStep={step} />
+
+        <div className={styles.stepContent}>
+          {step === 1 && (
             <ServiceSelectionStep
               services={SERVICES}
-              selected={selectedService}
-              onSelect={handleServiceSelect}
+              selectedId={selectedServiceId}
+              onSelect={setSelectedServiceId}
             />
           )}
-          {step === 1 && selectedService && (
+          {step === 2 && (
             <CountrySelectionStep
               countries={COUNTRIES}
-              selectedService={selectedService}
-              selected={selectedCountry}
-              onSelect={handleCountrySelect}
+              selectedServiceId={selectedServiceId!}
+              selectedId={selectedCountryId}
+              onSelect={setSelectedCountryId}
             />
           )}
-          {step === 2 && selectedService && selectedCountry && (
-            <NumberRangeSelectionStep
+          {step === 3 && (
+            <RangeSelectionStep
               ranges={NUMBER_RANGES}
-              selectedService={selectedService}
-              selectedCountry={selectedCountry}
-              selected={selectedRange}
-              onSelect={handleRangeSelect}
+              selectedServiceId={selectedServiceId!}
+              selectedId={selectedRangeId}
+              onSelect={setSelectedRangeId}
             />
           )}
-          {step === 3 && selectedService && selectedCountry && selectedRange && (
-            <ConfirmationAndSubmission
-              selectedService={selectedService}
-              selectedCountry={selectedCountry}
-              selectedRange={selectedRange}
+          {step === 4 && (
+            <ConfirmationAndAction
+              service={selectedService}
+              country={selectedCountry}
+              range={selectedRange}
+              onConfirm={() => {}}
             />
           )}
         </div>
-        {step < 3 && (
-          <div className={styles.navRow}>
-            <button
-              className={styles.backBtn}
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
-              disabled={step === 0}
-            >
-              Back
-            </button>
+
+        {step < 4 && (
+          <div className={styles.navButtons}>
+            {step > 1 && (
+              <button className={styles.backBtn} onClick={goBack}>
+                Back
+              </button>
+            )}
             <button
               className={styles.nextBtn}
-              onClick={() => setStep((s) => s + 1)}
-              disabled={
-                (step === 0 && !selectedService) ||
-                (step === 1 && !selectedCountry) ||
-                (step === 2 && !selectedRange)
-              }
+              onClick={goNext}
+              disabled={!canProceed()}
             >
-              Next
+              {step === 3 ? "Review" : "Next"}
             </button>
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,66 +1,73 @@
-import { useState, useEffect, useCallback } from "react";
-import { MOCK_ACTIVE_NUMBER, OTP_MESSAGES, SERVICES, COUNTRIES } from "~/data/mock-data";
-import { ConsoleHeader } from "~/blocks/otp-console/console-header";
-import { RefreshControls } from "~/blocks/otp-console/refresh-controls";
-import { AnalyticsCharts } from "~/blocks/otp-console/analytics-charts";
-import { OtpActivityFeed } from "~/blocks/otp-console/otp-activity-feed";
-import { EmptyStateMessage } from "~/blocks/otp-console/empty-state-message";
+import { useState, useEffect } from "react";
+import { ConsoleHeader } from "../blocks/otp-console/console-header";
+import { EmptyState } from "../blocks/otp-console/empty-state";
+import { AnalyticsCharts } from "../blocks/otp-console/analytics-charts";
+import { OtpActivityFeed } from "../blocks/otp-console/otp-activity-feed";
+import { SearchAndFilterBar } from "../blocks/otp-console/search-and-filter-bar";
+import { MOCK_ACTIVE_NUMBER, OTP_MESSAGES } from "../data/mock-data";
+import type { OtpMessage } from "../data/mock-data";
 import styles from "./otp-console.module.css";
 
-const SERVICE_CHART_DATA = SERVICES.slice(0, 6).map((s) => ({
-  label: s.name,
-  value: s.totalOtps,
-}));
-
-const COUNTRY_CHART_DATA = COUNTRIES.slice(0, 6).map((c) => ({
-  label: c.name,
-  value: Math.floor(Math.random() * 8000) + 1000,
-}));
+const POLL_INTERVAL_MS = 10_000;
 
 export default function OtpConsolePage() {
-  const [messages, setMessages] = useState(OTP_MESSAGES);
+  const [messages, setMessages] = useState<OtpMessage[]>(OTP_MESSAGES);
+  const [query, setQuery] = useState("");
+  const [dateFilter, setDateFilter] = useState("today");
   const [autoRefresh, setAutoRefresh] = useState(true);
-  const [lastUpdated, setLastUpdated] = useState(new Date());
-  const [isRefreshing, setIsRefreshing] = useState(false);
-
-  const refresh = useCallback(() => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setLastUpdated(new Date());
-      setIsRefreshing(false);
-    }, 600);
-  }, []);
+  const activeNumber = MOCK_ACTIVE_NUMBER;
 
   useEffect(() => {
-    if (!autoRefresh) return;
-    const id = setInterval(refresh, 10000);
+    if (!autoRefresh || !activeNumber) return;
+    const id = setInterval(() => {
+      // In production this would fetch from API; here we just use mock data
+      setMessages([...OTP_MESSAGES]);
+    }, POLL_INTERVAL_MS);
     return () => clearInterval(id);
-  }, [autoRefresh, refresh]);
+  }, [autoRefresh, activeNumber]);
+
+  const filteredMessages = messages.filter((m) => {
+    const matchesQuery =
+      !query ||
+      m.phoneNumber.toLowerCase().includes(query.toLowerCase()) ||
+      m.service.toLowerCase().includes(query.toLowerCase());
+    return matchesQuery;
+  });
+
+  const handleRefresh = () => setMessages([...OTP_MESSAGES]);
 
   return (
-    <main className={styles.page}>
-      <div className={styles.container}>
-        <div className={styles.pageHeader}>
-          <div>
-            <h1 className={styles.pageTitle}>OTP Console</h1>
-            <p className={styles.pageSubtitle}>Live OTP activity &mdash; auto-refreshes every 10s</p>
-          </div>
-          <RefreshControls
-            onRefresh={refresh}
-            autoRefresh={autoRefresh}
-            onToggleAuto={() => setAutoRefresh((v) => !v)}
-            lastUpdated={lastUpdated}
-            isRefreshing={isRefreshing}
-          />
-        </div>
-        <ConsoleHeader activeNumber={MOCK_ACTIVE_NUMBER} />
-        <AnalyticsCharts serviceData={SERVICE_CHART_DATA} countryData={COUNTRY_CHART_DATA} />
-        {messages.length === 0 ? (
-          <EmptyStateMessage />
-        ) : (
-          <OtpActivityFeed messages={messages} />
-        )}
+    <div className={styles.page}>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>OTP Console</h1>
+        <p className={styles.pageSubtitle}>Real-time incoming OTP messages</p>
       </div>
-    </main>
+
+      <ConsoleHeader
+        activeNumber={activeNumber}
+        onRefresh={handleRefresh}
+        autoRefresh={autoRefresh}
+        onToggleAutoRefresh={() => setAutoRefresh((v) => !v)}
+      />
+
+      {!activeNumber ? (
+        <EmptyState />
+      ) : (
+        <>
+          <AnalyticsCharts />
+
+          <div className={styles.feedSection}>
+            <SearchAndFilterBar
+              query={query}
+              onQueryChange={setQuery}
+              dateFilter={dateFilter}
+              onDateFilterChange={setDateFilter}
+              totalCount={filteredMessages.length}
+            />
+            <OtpActivityFeed messages={filteredMessages} />
+          </div>
+        </>
+      )}
+    </div>
   );
 }

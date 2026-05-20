@@ -1,38 +1,55 @@
-import { Link } from "react-router";
-import { IconPhone, IconApps, IconGlobe, IconClock } from "@tabler/icons-react";
-import type { ActiveNumber } from "~/data/mock-data";
+import { useState } from "react";
+import { IconRefresh, IconPhone, IconClock } from "@tabler/icons-react";
+import type { ActiveNumber } from "../../data/mock-data";
+import { useCountdown } from "../../hooks/use-countdown";
 import styles from "./console-header.module.css";
 
 interface ConsoleHeaderProps {
   activeNumber: ActiveNumber | null;
+  onRefresh: () => void;
+  autoRefresh: boolean;
+  onToggleAutoRefresh: () => void;
 }
 
-export function ConsoleHeader({ activeNumber }: ConsoleHeaderProps) {
-  if (!activeNumber) {
-    return (
-      <div className={styles.noNumber}>
-        <p className={styles.noNumberTitle}>No number allocated</p>
-        <p className={styles.noNumberDesc}>Get a number to start receiving OTPs</p>
-        <Link to="/get-number" className={styles.getNumberBtn}>
-          <IconPhone size={16} /> Get a Number
-        </Link>
-      </div>
-    );
-  }
-
-  const remaining = Math.max(0, activeNumber.expiresAt.getTime() - Date.now());
-  const mins = Math.floor(remaining / 60000);
+export function ConsoleHeader({ activeNumber, onRefresh, autoRefresh, onToggleAutoRefresh }: ConsoleHeaderProps) {
+  const timeLeft = useCountdown(activeNumber?.expiresAt ?? null);
 
   return (
     <div className={styles.header}>
-      <div className={styles.numberRow}>
-        <span className={styles.liveDot} />
-        <span className={styles.number}>{activeNumber.number}</span>
+      <div className={styles.left}>
+        <div className={styles.titleRow}>
+          <IconPhone size={20} className={styles.titleIcon} />
+          <h2 className={styles.title}>OTP Console</h2>
+        </div>
+        <p className={styles.subtitle}>
+          {activeNumber
+            ? `Active: ${activeNumber.number} — ${activeNumber.service}`
+            : "No number allocated"}
+        </p>
       </div>
-      <div className={styles.meta}>
-        <span className={styles.metaItem}><IconApps size={13} /> {activeNumber.service}</span>
-        <span className={styles.metaItem}><IconGlobe size={13} /> {activeNumber.countryFlag} {activeNumber.country}</span>
-        <span className={styles.metaItem}><IconClock size={13} /> {mins}m left</span>
+
+      <div className={styles.controls}>
+        {activeNumber && (
+          <div className={styles.timerBadge}>
+            <IconClock size={14} />
+            <span>{timeLeft}</span>
+          </div>
+        )}
+
+        <label className={styles.autoToggle}>
+          <span className={styles.autoLabel}>Auto</span>
+          <input
+            type="checkbox"
+            className={styles.checkbox}
+            checked={autoRefresh}
+            onChange={onToggleAutoRefresh}
+          />
+          <span className={styles.autoSec}>10s</span>
+        </label>
+
+        <button className={styles.refreshBtn} onClick={onRefresh} aria-label="Refresh">
+          <IconRefresh size={16} />
+        </button>
       </div>
     </div>
   );

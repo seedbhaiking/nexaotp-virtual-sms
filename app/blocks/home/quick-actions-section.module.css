@@ -1,0 +1,98 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--color-bg-hover);
+  transform: translateY(-1px);
+}
+
+.iconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.primary .iconWrap {
+  background: var(--color-primary-muted);
+  color: var(--color-primary);
+}
+
+.primary:hover {
+  border-color: var(--color-primary);
+}
+
+.secondary .iconWrap {
+  background: var(--color-secondary-muted);
+  color: var(--color-secondary);
+}
+
+.secondary:hover {
+  border-color: var(--color-secondary);
+}
+
+.accent .iconWrap {
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+.accent:hover {
+  border-color: var(--color-accent);
+}
+
+.default .iconWrap {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

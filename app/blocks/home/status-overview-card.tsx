@@ -1,29 +1,34 @@
-import { IconPhone, IconClock, IconGlobe, IconApps } from "@tabler/icons-react";
-import type { ActiveNumber } from "~/data/mock-data";
+import { Link } from "react-router";
+import {
+  IconPhone,
+  IconClock,
+  IconSparkles,
+  IconBolt,
+} from "@tabler/icons-react";
+import type { ActiveNumber } from "../../data/mock-data";
+import { useCountdown } from "../../hooks/use-countdown";
 import styles from "./status-overview-card.module.css";
 
 interface StatusOverviewCardProps {
   activeNumber: ActiveNumber | null;
 }
 
-function useCountdown(expiresAt: Date | null): string {
-  if (!expiresAt) return "--:--";
-  const diff = Math.max(0, expiresAt.getTime() - Date.now());
-  const mins = Math.floor(diff / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
-  return `${mins}m ${secs.toString().padStart(2, "0")}s`;
-}
-
 export function StatusOverviewCard({ activeNumber }: StatusOverviewCardProps) {
-  const countdown = useCountdown(activeNumber ? activeNumber.expiresAt : null);
+  const timeLeft = useCountdown(activeNumber?.expiresAt ?? null);
 
   if (!activeNumber) {
     return (
       <div className={styles.card}>
-        <div className={styles.empty}>
-          <IconPhone size={40} className={styles.emptyIcon} />
-          <p className={styles.emptyTitle}>No Number Allocated</p>
-          <p className={styles.emptyDesc}>Get a virtual number to start receiving OTPs</p>
+        <div className={styles.emptyState}>
+          <div className={styles.emptyIcon}>
+            <IconPhone size={32} />
+          </div>
+          <h2 className={styles.emptyTitle}>No Number Allocated</h2>
+          <p className={styles.emptyDesc}>Get a virtual number to start receiving OTP codes</p>
+          <Link to="/get-number" className={styles.getNumberBtn}>
+            <IconBolt size={16} />
+            Get a Number
+          </Link>
         </div>
       </div>
     );
@@ -32,28 +37,45 @@ export function StatusOverviewCard({ activeNumber }: StatusOverviewCardProps) {
   return (
     <div className={styles.card}>
       <div className={styles.header}>
-        <span className={styles.liveBadge}>ACTIVE</span>
-        <span className={styles.countdown}>
+        <div className={styles.headerLeft}>
+          <div className={styles.activeBadge}>
+            <span className={styles.activeDot} />
+            Active
+          </div>
+          <span className={styles.serviceName}>{activeNumber.service}</span>
+        </div>
+        <div className={styles.timer}>
           <IconClock size={14} />
-          {countdown} remaining
-        </span>
+          <span className={styles.timerText}>{timeLeft}</span>
+        </div>
       </div>
-      <div className={styles.number}>{activeNumber.number}</div>
+
+      <div className={styles.numberDisplay}>
+        <div className={styles.numberLabel}>Your Virtual Number</div>
+        <div className={styles.number}>
+          <IconPhone size={18} className={styles.numberIcon} />
+          {activeNumber.number}
+        </div>
+      </div>
+
       <div className={styles.meta}>
         <div className={styles.metaItem}>
-          <IconApps size={14} />
-          <span>{activeNumber.service}</span>
+          <span className={styles.metaLabel}>Service</span>
+          <span className={styles.metaValue}>
+            <IconSparkles size={12} />
+            {activeNumber.service}
+          </span>
         </div>
         <div className={styles.metaItem}>
-          <IconGlobe size={14} />
-          <span>{activeNumber.countryFlag} {activeNumber.country}</span>
+          <span className={styles.metaLabel}>Country</span>
+          <span className={styles.metaValue}>
+            {activeNumber.countryFlag} {activeNumber.country}
+          </span>
         </div>
-      </div>
-      <div className={styles.progressBar}>
-        <div
-          className={styles.progressFill}
-          style={{ width: `${Math.max(0, Math.min(100, ((activeNumber.expiresAt.getTime() - Date.now()) / (30 * 60 * 1000)) * 100))}%` }}
-        />
+        <div className={styles.metaItem}>
+          <span className={styles.metaLabel}>Expires In</span>
+          <span className={`${styles.metaValue} ${styles.timerValue}`}>{timeLeft}</span>
+        </div>
       </div>
     </div>
   );
