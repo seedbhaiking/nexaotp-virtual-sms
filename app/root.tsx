@@ -10,6 +10,10 @@ import "./styles/theme.css";
 import { useColorScheme } from "@dazl/color-scheme/react";
 import favicon from "/favicon.svg";
 
+import { TopNavigationBar } from "./blocks/__global/top-navigation-bar";
+import { FooterLinks } from "./blocks/__global/footer-links";
+import styles from "./root.module.css";
+
 export const links: Route.LinksFunction = () => [
   {
     rel: "icon",
@@ -22,7 +26,10 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
   },
-  /* Placeholder for Google Fonts link */
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -37,7 +44,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <header>
+          <TopNavigationBar />
+        </header>
+        <div className={styles.appBody}>
+          {children}
+        </div>
+        <FooterLinks />
         <ScrollRestoration />
         <Scripts />
       </body>

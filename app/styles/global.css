@@ -10,3 +10,11 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+body {
+  font-family: var(--family-body);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+  min-height: 100vh;
+}

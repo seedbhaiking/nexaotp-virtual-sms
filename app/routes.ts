@@ -1,5 +1,10 @@
 import { type RouteConfig, index, prefix, route } from "@react-router/dev/routes";
 
-const devRoutes = import.meta.env.DEV ? prefix("dev", [route("components", "dev/components.tsx")]) : [];
+const isDev = import.meta.env.MODE === "development";
 
-export default [index("routes/home.tsx"), ...devRoutes] satisfies RouteConfig;
+export default [
+  index("routes/home.tsx"),
+  route("/get-number", "routes/get-number-wizard.tsx"),
+  route("/console", "routes/otp-console.tsx"),
+  route("/admin", "routes/admin-panel.tsx"),
+] satisfies RouteConfig;
