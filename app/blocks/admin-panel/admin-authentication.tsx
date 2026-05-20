@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconShieldLock } from "@tabler/icons-react";
+import { IconLock, IconEye, IconEyeOff } from "@tabler/icons-react";
 import { ADMIN_PASSWORD } from "~/data/mock-data";
 import styles from "./admin-authentication.module.css";
 
@@ -9,6 +9,7 @@ interface AdminAuthenticationProps {
 
 export function AdminAuthentication({ onAuthenticated }: AdminAuthenticationProps) {
   const [password, setPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -16,31 +17,43 @@ export function AdminAuthentication({ onAuthenticated }: AdminAuthenticationProp
     if (password === ADMIN_PASSWORD) {
       onAuthenticated();
     } else {
-      setError("Invalid admin password.");
+      setError("Invalid password. Please try again.");
+      setPassword("");
     }
   };
 
   return (
-    <div className={styles.overlay}>
-      <form className={styles.card} onSubmit={handleSubmit}>
-        <div className={styles.iconWrap}><IconShieldLock size={28} /></div>
-        <h2 className={styles.title}>Admin Access</h2>
-        <p className={styles.subtitle}>Enter your admin password to continue</p>
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="admin-pw">Password</label>
-          <input
-            id="admin-pw"
-            type="password"
-            className={styles.input}
-            placeholder="Enter admin password"
-            value={password}
-            onChange={(e) => { setPassword(e.target.value); setError(""); }}
-            autoFocus
-          />
-          {error && <span className={styles.error}>{error}</span>}
+    <div className={styles.wrapper}>
+      <div className={styles.card}>
+        <div className={styles.iconWrap}>
+          <IconLock size={28} />
         </div>
-        <button className={styles.btn} type="submit">Login</button>
-      </form>
+        <h2 className={styles.title}>Admin Access</h2>
+        <p className={styles.subtitle}>Enter the admin password to continue</p>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.inputWrapper}>
+            <input
+              type={showPw ? "text" : "password"}
+              className={styles.input}
+              placeholder="Admin password"
+              value={password}
+              onChange={(e) => { setPassword(e.target.value); setError(""); }}
+              autoFocus
+            />
+            <button
+              type="button"
+              className={styles.eyeBtn}
+              onClick={() => setShowPw((v) => !v)}
+              aria-label={showPw ? "Hide password" : "Show password"}
+            >
+              {showPw ? <IconEyeOff size={16} /> : <IconEye size={16} />}
+            </button>
+          </div>
+          {error && <p className={styles.error}>{error}</p>}
+          <button type="submit" className={styles.submitBtn}>Authenticate</button>
+        </form>
+        <p className={styles.hint}>Default password: admin123</p>
+      </div>
     </div>
   );
 }

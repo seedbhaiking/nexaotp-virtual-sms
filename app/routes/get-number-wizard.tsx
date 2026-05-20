@@ -1,82 +1,110 @@
 import { useState } from "react";
-import { SidebarNav } from "~/components/sidebar-nav/sidebar-nav";
+import { SERVICES, COUNTRIES, NUMBER_RANGES } from "~/data/mock-data";
+import type { Service, Country, NumberRange } from "~/data/mock-data";
+import { WizardProgressIndicator } from "~/blocks/get-number-wizard/wizard-progress-indicator";
 import { ServiceSelectionStep } from "~/blocks/get-number-wizard/service-selection-step";
 import { CountrySelectionStep } from "~/blocks/get-number-wizard/country-selection-step";
-import { RangeSelectionStep } from "~/blocks/get-number-wizard/range-selection-step";
-import { ConfirmationSection } from "~/blocks/get-number-wizard/confirmation-section";
-import type { Service, Country, NumberRange } from "~/data/mock-data";
+import { NumberRangeSelectionStep } from "~/blocks/get-number-wizard/number-range-selection-step";
+import { ConfirmationAndSubmission } from "~/blocks/get-number-wizard/confirmation-and-submission";
 import styles from "./get-number-wizard.module.css";
 
-const STEPS = [
-  { label: "Service", subtitle: "Choose a platform" },
-  { label: "Country", subtitle: "Pick a country" },
-  { label: "Range", subtitle: "Select number prefix" },
-];
-
 export default function GetNumberWizardPage() {
+  const [step, setStep] = useState(0);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [selectedRange, setSelectedRange] = useState<NumberRange | null>(null);
 
-  const currentStep = !selectedService ? 0 : !selectedCountry ? 1 : 2;
+  const completedSteps: number[] = [];
+  if (selectedService) completedSteps.push(0);
+  if (selectedCountry) completedSteps.push(1);
+  if (selectedRange) completedSteps.push(2);
+
+  const handleServiceSelect = (service: Service) => {
+    setSelectedService(service);
+    setSelectedCountry(null);
+    setSelectedRange(null);
+    setStep(1);
+  };
+
+  const handleCountrySelect = (country: Country) => {
+    setSelectedCountry(country);
+    setSelectedRange(null);
+    setStep(2);
+  };
+
+  const handleRangeSelect = (range: NumberRange) => {
+    setSelectedRange(range);
+    setStep(3);
+  };
 
   return (
-    <div className={styles.page}>
-      <SidebarNav />
-      <main className={styles.main}>
+    <main className={styles.page}>
+      <div className={styles.container}>
         <div className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>Get Number</h1>
+          <p className={styles.pageSubtitle}>Allocate a virtual number for OTP verification</p>
         </div>
-
-        <div className={styles.content}>
-          <div className={styles.wizard}>
-            {STEPS.map((step, i) => {
-              const state = i < currentStep ? "done" : i === currentStep ? "active" : "inactive";
-              const isVisible = i <= currentStep;
-              if (!isVisible) return null;
-              return (
-                <div key={i} className={styles.stepCard}>
-                  <div className={styles.stepHeader}>
-                    <div className={`${styles.stepNum} ${styles[state]}`}>{i + 1}</div>
-                    <div>
-                      <p className={styles.stepTitle}>{step.label}</p>
-                      <p className={styles.stepSubtitle}>{step.subtitle}</p>
-                    </div>
-                  </div>
-                  {i === 0 && (
-                    <ServiceSelectionStep
-                      selectedServiceId={selectedService?.id ?? null}
-                      onSelect={(s) => { setSelectedService(s); setSelectedCountry(null); setSelectedRange(null); }}
-                    />
-                  )}
-                  {i === 1 && (
-                    <CountrySelectionStep
-                      selectedServiceId={selectedService?.id ?? null}
-                      selectedCountryId={selectedCountry?.id ?? null}
-                      onSelect={(c) => { setSelectedCountry(c); setSelectedRange(null); }}
-                    />
-                  )}
-                  {i === 2 && (
-                    <RangeSelectionStep
-                      selectedServiceId={selectedService?.id ?? null}
-                      selectedRangeId={selectedRange?.id ?? null}
-                      onSelect={setSelectedRange}
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className={styles.sidebar}>
-            <ConfirmationSection
-              service={selectedService}
-              country={selectedCountry}
-              range={selectedRange}
+        <WizardProgressIndicator
+          currentStep={step}
+          onStepClick={setStep}
+          completedSteps={completedSteps}
+        />
+        <div className={styles.card}>
+          {step === 0 && (
+            <ServiceSelectionStep
+              services={SERVICES}
+              selected={selectedService}
+              onSelect={handleServiceSelect}
             />
-          </div>
+          )}
+          {step === 1 && selectedService && (
+            <CountrySelectionStep
+              countries={COUNTRIES}
+              selectedService={selectedService}
+              selected={selectedCountry}
+              onSelect={handleCountrySelect}
+            />
+          )}
+          {step === 2 && selectedService && selectedCountry && (
+            <NumberRangeSelectionStep
+              ranges={NUMBER_RANGES}
+              selectedService={selectedService}
+              selectedCountry={selectedCountry}
+              selected={selectedRange}
+              onSelect={handleRangeSelect}
+            />
+          )}
+          {step === 3 && selectedService && selectedCountry && selectedRange && (
+            <ConfirmationAndSubmission
+              selectedService={selectedService}
+              selectedCountry={selectedCountry}
+              selectedRange={selectedRange}
+            />
+          )}
         </div>
-      </main>
-    </div>
+        {step < 3 && (
+          <div className={styles.navRow}>
+            <button
+              className={styles.backBtn}
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              disabled={step === 0}
+            >
+              Back
+            </button>
+            <button
+              className={styles.nextBtn}
+              onClick={() => setStep((s) => s + 1)}
+              disabled={
+                (step === 0 && !selectedService) ||
+                (step === 1 && !selectedCountry) ||
+                (step === 2 && !selectedRange)
+              }
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </div>
+    </main>
   );
 }

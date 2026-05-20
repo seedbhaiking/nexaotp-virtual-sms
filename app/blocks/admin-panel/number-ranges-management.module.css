@@ -1,0 +1,99 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.table {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.thead {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-bg-elevated);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  align-items: center;
+}
+
+.row:hover { background: var(--color-bg-elevated); }
+
+.cell {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.prefix {
+  font-family: var(--family-mono);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--family-mono);
+  color: var(--color-text-secondary);
+}
+
+.actions { display: flex; gap: var(--space-2); }
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-elevated);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  transition: background 0.15s;
+}
+
+.iconBtn:hover { background: var(--color-bg-hover); }
+
+.iconBtnDanger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-danger-muted);
+  color: var(--color-danger);
+  background: var(--color-danger-muted);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  transition: opacity 0.15s;
+}
+
+.iconBtnDanger:hover { opacity: 0.8; }

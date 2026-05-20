@@ -1,46 +1,64 @@
+import { useState } from "react";
+import { IconSearch } from "@tabler/icons-react";
 import { ACTIVE_SESSIONS } from "~/data/mock-data";
 import styles from "./active-sessions-monitor.module.css";
 
-function timeAgo(date: Date): string {
-  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (seconds < 60) return `${seconds}s ago`;
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
-  return `${Math.floor(seconds / 3600)}h ago`;
+function formatTime(date: Date): string {
+  return date.toLocaleTimeString();
 }
 
 export function ActiveSessionsMonitor() {
+  const [query, setQuery] = useState("");
+
+  const filtered = ACTIVE_SESSIONS.filter(
+    (s) =>
+      s.sessionId.toLowerCase().includes(query.toLowerCase()) ||
+      s.ip.toLowerCase().includes(query.toLowerCase())
+  );
+
   return (
-    <div className={styles.container}>
-      <div className={styles.toolbar}>
-        <span className={styles.toolbarTitle}>Active Sessions</span>
-        <span className={styles.count}>{ACTIVE_SESSIONS.length} active</span>
+    <div className={styles.wrapper}>
+      <div className={styles.tableHeader}>
+        <h3 className={styles.title}>Active Sessions <span className={styles.count}>({ACTIVE_SESSIONS.length})</span></h3>
+        <div className={styles.searchWrapper}>
+          <IconSearch size={14} className={styles.searchIcon} />
+          <input
+            type="text"
+            className={styles.searchInput}
+            placeholder="Search by IP or session ID..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>IP Address</th>
-            <th>Session ID</th>
-            <th>Allocated Number</th>
-            <th>Created</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ACTIVE_SESSIONS.map((session) => (
-            <tr key={session.id}>
-              <td><span className={styles.ip}>{session.ip}</span></td>
-              <td><span className={styles.sessionId}>{session.sessionId}</span></td>
-              <td>
-                {session.allocatedNumber ? (
-                  <span className={styles.number}>{session.allocatedNumber}</span>
-                ) : (
-                  <span className={styles.noNumber}>No number</span>
-                )}
-              </td>
-              <td><span className={styles.time}>{timeAgo(session.createdAt)}</span></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className={styles.table}>
+        <div className={styles.thead}>
+          <span>Session ID</span>
+          <span>IP Address</span>
+          <span>Created</span>
+          <span>Allocated Number</span>
+        </div>
+        {filtered.map((session) => (
+          <div key={session.id} className={styles.row}>
+            <div className={styles.cell}>
+              <span className={styles.mono}>{session.sessionId}</span>
+            </div>
+            <div className={styles.cell}>
+              <span className={styles.mono}>{session.ip}</span>
+            </div>
+            <div className={styles.cell}>
+              <span>{formatTime(session.createdAt)}</span>
+            </div>
+            <div className={styles.cell}>
+              {session.allocatedNumber ? (
+                <span className={styles.number}>{session.allocatedNumber}</span>
+              ) : (
+                <span className={styles.none}>None</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

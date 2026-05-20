@@ -1,73 +1,59 @@
 import { useState } from "react";
-import { SidebarNav } from "~/components/sidebar-nav/sidebar-nav";
 import { AdminAuthentication } from "~/blocks/admin-panel/admin-authentication";
 import { AnalyticsDashboard } from "~/blocks/admin-panel/analytics-dashboard";
-import { ServiceManagement } from "~/blocks/admin-panel/service-management";
-import { CountryManagement } from "~/blocks/admin-panel/country-management";
-import { RangeManagement } from "~/blocks/admin-panel/range-management";
+import { ServicesManagement } from "~/blocks/admin-panel/services-management";
+import { CountriesManagement } from "~/blocks/admin-panel/countries-management";
+import { NumberRangesManagement } from "~/blocks/admin-panel/number-ranges-management";
 import { SystemSettings } from "~/blocks/admin-panel/system-settings";
 import { ActiveSessionsMonitor } from "~/blocks/admin-panel/active-sessions-monitor";
-import {
-  IconChartBar,
-  IconDeviceMobile,
-  IconWorld,
-  IconHash,
-  IconSettings,
-  IconUsers,
-} from "@tabler/icons-react";
 import styles from "./admin-panel.module.css";
 
 const TABS = [
-  { id: "analytics", label: "Analytics", icon: <IconChartBar size={15} /> },
-  { id: "services", label: "Services", icon: <IconDeviceMobile size={15} /> },
-  { id: "countries", label: "Countries", icon: <IconWorld size={15} /> },
-  { id: "ranges", label: "Ranges", icon: <IconHash size={15} /> },
-  { id: "sessions", label: "Sessions", icon: <IconUsers size={15} /> },
-  { id: "settings", label: "Settings", icon: <IconSettings size={15} /> },
+  { id: "overview", label: "Overview" },
+  { id: "services", label: "Services" },
+  { id: "countries", label: "Countries" },
+  { id: "ranges", label: "Ranges" },
+  { id: "sessions", label: "Sessions" },
+  { id: "settings", label: "Settings" },
 ] as const;
 
-type TabId = typeof TABS[number]["id"];
+type TabId = (typeof TABS)[number]["id"];
 
 export default function AdminPanelPage() {
   const [authenticated, setAuthenticated] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>("analytics");
+  const [activeTab, setActiveTab] = useState<TabId>("overview");
 
   if (!authenticated) {
-    return (
-      <div className={styles.page}>
-        <SidebarNav />
-        <main className={styles.main}>
-          <AdminAuthentication onAuthenticated={() => setAuthenticated(true)} />
-        </main>
-      </div>
-    );
+    return <AdminAuthentication onAuthenticated={() => setAuthenticated(true)} />;
   }
 
   return (
-    <div className={styles.page}>
-      <SidebarNav />
-      <main className={styles.main}>
-        <h1 className={styles.pageTitle}>Admin Panel</h1>
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <div className={styles.pageHeader}>
+          <h1 className={styles.pageTitle}>Admin Panel</h1>
+          <p className={styles.pageSubtitle}>Platform management and system monitoring</p>
+        </div>
         <div className={styles.tabs}>
           {TABS.map((tab) => (
             <button
               key={tab.id}
-              className={`${styles.tab} ${activeTab === tab.id ? styles.active : ""}`}
+              className={`${styles.tab} ${activeTab === tab.id ? styles.activeTab : ""}`}
               onClick={() => setActiveTab(tab.id)}
-              type="button"
             >
-              {tab.icon}
               {tab.label}
             </button>
           ))}
         </div>
-        {activeTab === "analytics" && <AnalyticsDashboard />}
-        {activeTab === "services" && <ServiceManagement />}
-        {activeTab === "countries" && <CountryManagement />}
-        {activeTab === "ranges" && <RangeManagement />}
-        {activeTab === "sessions" && <ActiveSessionsMonitor />}
-        {activeTab === "settings" && <SystemSettings />}
-      </main>
-    </div>
+        <div className={styles.content}>
+          {activeTab === "overview" && <AnalyticsDashboard />}
+          {activeTab === "services" && <ServicesManagement />}
+          {activeTab === "countries" && <CountriesManagement />}
+          {activeTab === "ranges" && <NumberRangesManagement />}
+          {activeTab === "sessions" && <ActiveSessionsMonitor />}
+          {activeTab === "settings" && <SystemSettings />}
+        </div>
+      </div>
+    </main>
   );
 }

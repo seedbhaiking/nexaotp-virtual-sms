@@ -37,8 +37,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <NavigationBar />
           <div className={styles.appBody}>
             {children}
+            <Footer />
           </div>
-          <Footer />
         </div>
         <ScrollRestoration />
         <Scripts />
